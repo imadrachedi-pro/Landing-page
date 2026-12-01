@@ -2,7 +2,7 @@
 <html lang="fr">
 <head>
 <meta charset="UTF-8" />
-<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
 <title>Imad Hachemi-Rachedi — Media Buyer & Publicité qui performe</title>
 <meta name="description" content="Je booste votre activité, vous vous occupez du reste. Campagnes publicitaires Meta Ads, Google Ads, DV360 et programmatique, conçues pour générer des leads qualifiés." />
 
@@ -260,6 +260,99 @@ j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
     .hero h1{font-size:2.2rem}
     .shead h2{font-size:1.9rem}
   }
+
+  /* =========================================================
+     RESPONSIVE — correctifs mobile / tablette (déc. 2026)
+     ========================================================= */
+  html,body{overflow-x:clip;max-width:100%}
+  :root{--hdr-h:78px}
+  .brand > span{min-width:0}
+  .brand .nw{white-space:nowrap}
+  .nav .brand{min-width:0;flex:1 1 auto}
+  .lang-switch{flex:0 0 auto}
+  .foot-links{display:flex;gap:12px 26px;font-size:.92rem;flex-wrap:wrap}
+  .sticky-cta{display:none}
+  section[id]{scroll-margin-top:var(--hdr-h)}
+
+  /* Tablette : le menu passe en burger (évite le chevauchement logo / liens) */
+  @media(max-width:1024px){
+    .nav-links{position:fixed;top:var(--hdr-h);left:0;right:0;background:var(--cream2);flex-direction:column;align-items:stretch;
+      padding:20px 24px 28px;gap:6px;transform:translateY(-12px);opacity:0;visibility:hidden;pointer-events:none;
+      transition:transform .3s ease,opacity .3s ease,visibility .3s;border-bottom:1px solid var(--line);box-shadow:0 20px 40px -24px rgba(16,28,58,.35)}
+    .nav-links.open{transform:none;opacity:1;visibility:visible;pointer-events:auto}
+    .nav-links a{padding:12px 4px;font-size:1.02rem;border-bottom:1px solid var(--line)}
+    .nav-links a.nav-cta{margin-top:12px;justify-content:center;border-bottom:none;padding:14px 22px}
+    .burger{display:flex;padding:8px 4px;flex:0 0 auto}
+    .burger.open span:nth-child(1){transform:translateY(7.5px) rotate(45deg)}
+    .burger.open span:nth-child(2){opacity:0}
+    .burger.open span:nth-child(3){transform:translateY(-7.5px) rotate(-45deg)}
+    .lang-switch{margin-left:auto;margin-right:12px}
+  }
+
+  /* Mobile */
+  @media(max-width:560px){
+    :root{--hdr-h:64px}
+    .wrap{padding:0 18px}
+    .nav{height:var(--hdr-h);gap:10px}
+    .brand{gap:10px;font-size:.95rem;line-height:1.2}
+    .brand img{width:40px;height:40px;flex:0 0 40px}
+    .nav .brand small{display:none}
+    .lang-switch{margin-right:6px;padding:2px}
+    .lang-btn{padding:5px 9px;font-size:.72rem}
+
+    section{padding:60px 0}
+    .shead{margin-bottom:32px}
+    .shead h2{font-size:1.75rem}
+    .lead{font-size:1rem}
+
+    .hero{padding:36px 0 44px}
+    .hero::before{width:120%;height:360px;top:-140px}
+    .hero .eyebrow{font-size:.68rem;letter-spacing:.12em}
+    .hero h1{font-size:2.05rem;margin-top:12px}
+    .hero .sub{font-size:1.05rem;margin:16px auto 24px}
+    .hero-cta{flex-direction:column;align-items:stretch;gap:12px;max-width:360px;margin:0 auto}
+    .hero-cta .btn{justify-content:center;padding:15px 22px}
+    .hero-note{margin-top:18px;font-size:.82rem}
+
+    .platforms{padding:22px 0}
+    .platforms .wrap{gap:8px 18px}
+    .platforms .pf-label{flex-basis:100%;text-align:center;margin-bottom:4px}
+    .platforms b{font-size:.92rem}
+
+    .card{padding:26px}
+    .steps{gap:26px}
+    .stats-row{grid-template-columns:1fr 1fr;gap:12px}
+    .stat{padding:20px 12px}
+    .stat .num{font-size:1.75rem}
+    .stat small{font-size:.78rem}
+    .case2 .media{height:170px}
+    .auto-case{padding:28px 22px}
+    .auto-case .big{font-size:2.3rem}
+    .auto-text h3{font-size:1.3rem}
+    .testi-card{padding:24px}
+    .faq-item summary{padding:18px;font-size:.98rem}
+    .faq-item .ans{padding:0 18px 18px}
+
+    .contact-grid{gap:36px}
+    .contact-info h2{font-size:1.75rem}
+    .contact-info .line{font-size:.92rem;word-break:break-word}
+    .wa-btn{width:100%;justify-content:center}
+    form{padding:22px 18px;border-radius:18px}
+    .field input,.field textarea{font-size:16px} /* évite le zoom auto sur iPhone */
+
+    .foot{flex-direction:column;align-items:center;text-align:center}
+    .foot-links{justify-content:center;gap:10px 20px}
+
+    /* CTA collant en bas d'écran */
+    .sticky-cta{display:flex;position:fixed;left:14px;right:14px;bottom:calc(12px + env(safe-area-inset-bottom));z-index:60;
+      justify-content:center;transform:translateY(140%);transition:transform .3s ease}
+    .sticky-cta.show{transform:none}
+    footer{padding-bottom:96px}
+  }
+  @media(max-width:380px){
+    .brand{font-size:.9rem}
+    .hero h1{font-size:1.8rem}
+  }
 </style>
 </head>
 <body>
@@ -272,7 +365,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="wrap nav">
     <a href="#" class="brand">
       <img src="logo.png" alt="Logo Imad Hachemi-Rachedi" />
-      <span>Imad Hachemi-Rachedi<small data-i18n="nav.sub">Media Buyer · Publicité performante</small></span>
+      <span>Imad <span class="nw">Hachemi-Rachedi</span><small data-i18n="nav.sub">Media Buyer · Publicité performante</small></span>
     </a>
     <nav class="nav-links" id="menu">
       <a href="#services" data-i18n="nav.services">Services</a>
@@ -286,7 +379,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
       <button type="button" class="lang-btn is-active" data-lang="fr" aria-pressed="true">FR</button>
       <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">EN</button>
     </div>
-    <button class="burger" id="burger" aria-label="Menu"><span></span><span></span><span></span></button>
+    <button class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="menu"><span></span><span></span><span></span></button>
   </div>
 </header>
 
@@ -374,7 +467,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     </div>
     <p class="transparency reveal" data-i18n="results.note">Voici un échantillon de mes +100 campagnes, pilotées dans le cadre de mon expérience en agence. Les annonceurs sont rendus anonymes par souci de confidentialité.</p>
     <div class="cases2">      <div class="case2 reveal">
-        <div class="media"><img src="divertissement-parc.png.png" alt="Parc d'attractions" loading="lazy"></div>
+        <div class="media"><img src="divertissement-parc.webp" width="800" height="450" decoding="async" alt="Parc d'attractions" loading="lazy"></div>
         <div class="body">
           <span class="tag">Display · DV360</span>
           <h3 data-i18n="c1.h">Secteur du divertissement · MEA</h3>
@@ -383,7 +476,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
       <div class="case2 reveal">
-        <div class="media"><img src="tourisme-plage.png.png" alt="Tourisme — destination balnéaire" loading="lazy"></div>
+        <div class="media"><img src="tourisme-plage.webp" width="800" height="450" decoding="async" alt="Tourisme — destination balnéaire" loading="lazy"></div>
         <div class="body">
           <span class="tag">Paid Social · Meta Ads</span>
           <h3 data-i18n="c2.h">Secteur du tourisme · Europe</h3>
@@ -392,7 +485,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
       <div class="case2 reveal">
-        <div class="media"><img src="tourisme-hotellerie.png.png" alt="Hôtellerie" loading="lazy"></div>
+        <div class="media"><img src="tourisme-hotellerie.webp" width="800" height="450" decoding="async" alt="Hôtellerie" loading="lazy"></div>
         <div class="body">
           <span class="tag" data-i18n="c3.t">Vidéo · YouTube</span>
           <h3 data-i18n="c3.h">Secteur du tourisme</h3>
@@ -401,7 +494,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
       <div class="case2 reveal">
-        <div class="media"><img src="divertissement-cinema.png.png" alt="Cinéma plein air" loading="lazy"></div>
+        <div class="media"><img src="divertissement-cinema.webp" width="800" height="450" decoding="async" alt="Cinéma plein air" loading="lazy"></div>
         <div class="body">
           <span class="tag" data-i18n="c4.t">Vidéo · Amazon (Twitch)</span>
           <h3 data-i18n="c4.h">Secteur du divertissement</h3>
@@ -410,7 +503,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
       <div class="case2 reveal">
-        <div class="media"><img src="formation.png.png" alt="Formation et éducation" loading="lazy"></div>
+        <div class="media"><img src="formation.webp" width="800" height="450" decoding="async" alt="Formation et éducation" loading="lazy"></div>
         <div class="body">
           <span class="tag">Display · Xandr</span>
           <h3 data-i18n="c5.h">Secteur formation / éducation</h3>
@@ -419,7 +512,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
         </div>
       </div>
       <div class="case2 reveal">
-        <div class="media"><img src="energie.png.png" alt="Énergie" loading="lazy"></div>
+        <div class="media"><img src="energie.webp" width="800" height="450" decoding="async" alt="Énergie" loading="lazy"></div>
         <div class="body">
           <span class="tag">Display · Xandr</span>
           <h3 data-i18n="c6.h">Secteur de l'énergie</h3>
@@ -576,7 +669,7 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   <div class="wrap">
     <div class="foot">
       <a href="#" class="brand"><img src="logo.png" alt="" style="width:46px;height:46px;border-radius:50%"><span style="font-weight:700;color:#fff">Imad Hachemi-Rachedi<small style="display:block;font-weight:500" data-i18n="footer.sub">Media Buyer &amp; Spécialiste Automation</small></span></a>
-      <div style="display:flex;gap:26px;font-size:.92rem">
+      <div class="foot-links">
         <a href="#services" data-i18n="nav.services">Services</a>
         <a href="#process" data-i18n="nav.process">Méthode</a>
         <a href="#resultats" data-i18n="nav.results">Résultats</a>
@@ -588,6 +681,8 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
     <div class="foot-bottom">&copy; <span id="yr"></span> <span data-i18n="footer.bottom">Imad Hachemi-Rachedi — Media Buyer &amp; Spécialiste Automation · Sur devis</span></div>
   </div>
 </footer>
+
+<a href="#contact" class="btn btn-gold sticky-cta cta-track" id="stickyCta" data-cta="mobile_sticky" data-i18n="f.submit">Demander mon call offert</a>
 
 <script>
   // ====== CONFIG : colle ici l'URL de ton webhook Make ======
@@ -821,8 +916,22 @@ height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
   addEventListener('scroll', () => hdr.classList.toggle('scrolled', scrollY > 10));
 
   const burger = document.getElementById('burger'), menu = document.getElementById('menu');
-  burger.addEventListener('click', () => menu.classList.toggle('open'));
-  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => menu.classList.remove('open')));
+  const setMenu = (open) => { menu.classList.toggle('open', open); burger.classList.toggle('open', open); burger.setAttribute('aria-expanded', open); };
+  burger.addEventListener('click', () => setMenu(!menu.classList.contains('open')));
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+  addEventListener('resize', () => { if (innerWidth > 1024) setMenu(false); });
+
+  // CTA collant mobile : visible après le hero, masqué sur la section contact et le footer
+  (() => {
+    const sticky = document.getElementById('stickyCta');
+    const watch = [document.querySelector('.hero-cta'), document.getElementById('contact'), document.querySelector('footer')];
+    const visible = new Set();
+    const obs = new IntersectionObserver((ents) => {
+      ents.forEach(e => e.isIntersecting ? visible.add(e.target) : visible.delete(e.target));
+      sticky.classList.toggle('show', visible.size === 0);
+    });
+    watch.forEach(el => el && obs.observe(el));
+  })();
 
   const io = new IntersectionObserver((entries) => {
     entries.forEach(e => { if (e.isIntersecting){ e.target.classList.add('in'); io.unobserve(e.target);} });
